@@ -1,0 +1,417 @@
+/* PUBFIG-4z8n | Builds on PUBDETAIL-9x2k
+   Publication detail page; loaded after the site's custom.css.
+   Scoped to the detail page so the existing homepage is unaffected. */
+.publication-view #main {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1100px;
+  padding-top: var(--s7);
+}
+.publication-view #main > .page { grid-column: 1 / -1; }
+.publication-view .publications-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  scroll-margin-top: var(--nav-offset);
+}
+
+/* Page introduction and real, keyboard-accessible anchors. */
+.publication-view .publications-header { margin: 0 0 var(--s4); }
+.publication-view .publications-header .detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 36px;
+  margin: 0 0 var(--s3);
+  color: var(--accent-dark);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.publication-view .detail-back svg { flex: none; }
+.publication-view .detail-back:hover { text-decoration: underline; }
+.publication-view .publications-header h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2) var(--s4);
+  margin: 0 0 var(--s2);
+  padding: 0;
+  border: 0;
+  font-size: clamp(1.8rem, 3vw, 2.25rem);
+  line-height: 1.3;
+  letter-spacing: -.035em;
+}
+.publication-view .publications-header h1::after { content: none; }
+.publication-view .publications-header h1 .h1-en {
+  font-family: var(--font-title);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -.015em;
+  text-transform: none;
+}
+.publication-view .publications-header__intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: .94rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.publication-view .publication-index {
+  margin: 0 0 var(--s6);
+  padding: var(--s4) 0;
+  border-block: 1px solid var(--line-strong);
+}
+.publication-view .publication-index ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.publication-view .publication-index li {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.publication-view .publication-index a {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  height: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--accent-dark);
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.publication-view .publication-index a:hover,
+.publication-view .publication-index a:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* Six quiet editorial cards. No simulated figures, data or journal covers. */
+.publication-view .detail-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+}
+.publication-view .detail-card {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--s6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  scroll-margin-top: var(--nav-offset);
+}
+.publication-view .detail-card--featured {
+  border-color: var(--line-strong);
+  border-top: 3px solid var(--accent);
+  box-shadow: var(--shadow-feature);
+}
+.publication-view .detail-card:target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-feature);
+}
+.publication-view .detail-card__header {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.publication-view .detail-card h2.detail-card__title {
+  margin: 0 0 var(--s3);
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: clamp(1.42rem, 2.3vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.016em;
+  overflow-wrap: anywhere;
+}
+.publication-view .detail-card--featured h2.detail-card__title {
+  font-size: clamp(1.48rem, 2.5vw, 1.9rem);
+}
+.publication-view .detail-card__authors {
+  margin: 0 0 6px;
+  color: var(--ink-soft);
+  font-size: .94rem;
+  line-height: 1.65;
+}
+.publication-view .detail-card__authors strong { color: var(--accent-dark); }
+.publication-view .detail-card__cite {
+  margin: 0 0 var(--s3);
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.publication-view .detail-card__cite cite { font-style: italic; }
+.publication-view .detail-card .pub-tags {
+  margin: 0;
+  gap: 6px;
+}
+.publication-view .detail-card .pub-tags span {
+  padding: 4px 10px;
+  font-size: .8rem;
+}
+.publication-view .detail-card .pub-tags span:first-child {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: var(--white);
+}
+
+/* Five originals share one frame treatment, not one forced image ratio.
+   The image keeps its intrinsic ratio; wide diagrams are never cropped.
+   Metadata comes first in DOM/mobile reading order, with the English
+   abstract spanning the full card below the figure and header. */
+.publication-view .detail-feature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "header" "figure" "summary";
+  gap: var(--s4);
+  align-items: start;
+  min-width: 0;
+}
+.publication-view .detail-feature-grid--standard {
+  grid-template-areas: "header" "figure";
+}
+.publication-view .detail-feature-grid > .detail-card__header {
+  grid-area: header;
+  min-width: 0;
+}
+.publication-view .detail-card__figure {
+  grid-area: figure;
+  display: block;
+  min-width: 0;
+  width: 100%;
+  max-width: 620px;
+  margin: 0;
+  padding: 0;
+}
+.publication-view .detail-card--featured .detail-card__figure { max-width: 394px; }
+.publication-view .detail-figure-frame {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+}
+.publication-view .detail-figure-frame img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--white);
+  box-shadow: none;
+  object-fit: contain;
+}
+.publication-view .detail-card__figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px var(--s2);
+  min-width: 0;
+  max-width: 100%;
+  margin: var(--s2) 0 0;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: .8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.publication-view .detail-card__figure figcaption span {
+  min-width: 0;
+  flex: 1 1 150px;
+}
+.publication-view .detail-card__figure .detail-original {
+  display: inline-block;
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding: 3px 0;
+  color: var(--accent-dark);
+  font-size: .8rem;
+  font-weight: 600;
+  text-underline-offset: .18em;
+  line-height: 1.5;
+}
+.publication-view .detail-card__summary {
+  grid-area: summary;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 860px) {
+  .publication-view .detail-feature-grid {
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    grid-template-areas: "figure header" "figure summary";
+    grid-template-rows: auto 1fr;
+    gap: var(--s3) var(--s5);
+  }
+  .publication-view .detail-feature-grid--standard {
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    grid-template-areas: "figure header";
+    grid-template-rows: auto;
+    gap: var(--s5);
+  }
+}
+
+/* Reading area: all supplied official text remains visible without JavaScript. */
+.publication-view .detail-card__abstract {
+  min-width: 0;
+  margin: var(--s5) 0 0;
+  padding: var(--s4) 0 0;
+  border-top: 1px solid var(--line);
+}
+.publication-view .detail-card__summary h3,
+.publication-view .detail-card__abstract h3,
+.publication-view .detail-card__missing h3 {
+  margin: 0 0 var(--s2);
+  color: var(--accent-dark);
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .025em;
+}
+.publication-view .detail-card__abstract h3 span {
+  margin-left: var(--s2);
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 550;
+  letter-spacing: .03em;
+}
+.publication-view .detail-card__abstract p,
+.publication-view .detail-card__summary p {
+  max-width: 94ch;
+  margin: 0 0 var(--s3);
+  color: var(--ink-soft);
+  font-size: .96rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: normal;
+}
+.publication-view .detail-card__summary p { font-size: .94rem; line-height: 1.75; }
+.publication-view .detail-card__abstract p:last-child,
+.publication-view .detail-card__summary p:last-child { margin-bottom: 0; }
+.publication-view .detail-card__missing {
+  margin: var(--s5) 0 0;
+  padding: var(--s3) var(--s4);
+  border-left: 3px solid var(--line-strong);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: #f2f4ef;
+}
+.publication-view .detail-card__missing p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.7;
+}
+
+/* Real source links only. The no-DOI paper has no inert placeholder. */
+.publication-view .detail-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s5) 0 0;
+}
+.publication-view .detail-card__links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--accent-dark);
+  font-size: .85rem;
+  font-weight: 650;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.publication-view .detail-card__links a:hover,
+.publication-view .detail-card__links a:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.publication-view .detail-external { flex: none; font-size: .95em; }
+.publication-view .publications-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s5);
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--s6) 0 0;
+  font-size: .875rem;
+}
+.publication-view .publications-end a { padding: 6px 0; }
+
+@media (max-width: 859px) {
+  .publication-view #main { padding-top: var(--s6); }
+  .publication-view .detail-card { padding: var(--s5); }
+  .publication-view .detail-card__figure { max-width: 620px; }
+  .publication-view .detail-card--featured .detail-card__figure { max-width: 394px; }
+}
+@media (max-width: 719px) {
+  .publication-view #main { padding-top: var(--s5); }
+  .publication-view .publication-index { margin-bottom: var(--s5); }
+  .publication-view .publication-index ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .publication-view .publication-index a {
+    padding: 8px 10px;
+    font-size: .78rem;
+  }
+  .publication-view .detail-list { gap: var(--s4); }
+  .publication-view .detail-card { padding: var(--s4); }
+  .publication-view .detail-card h2.detail-card__title { font-size: 1.38rem; line-height: 1.35; }
+  .publication-view .detail-card--featured h2.detail-card__title { font-size: 1.47rem; }
+  .publication-view .detail-card__authors,
+  .publication-view .detail-card__cite { font-size: .88rem; }
+  .publication-view .detail-card__abstract,
+  .publication-view .detail-card__links,
+  .publication-view .detail-card__missing { margin-top: var(--s4); }
+  .publication-view .detail-card__abstract p,
+  .publication-view .detail-card__summary p { font-size: .93rem; line-height: 1.76; }
+}
+@media (max-width: 360px) {
+  .publication-view .publication-index ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .publication-view *, .publication-view *::before, .publication-view *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Text-only bibliographic entry; no fictitious art or journal cover. */
+.publication-view #sericulture { border-left: 3px solid var(--line-strong); }
+@media (max-width: 719px) {
+  .publication-view .detail-figure-frame { padding: 6px; }
+  .publication-view .detail-card__figure figcaption { font-size: .78rem; }
+}
